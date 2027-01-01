@@ -4,6 +4,14 @@
   "private": true,
   "description": "DNJS Dual-panel terminal file manager",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/themety/dnjs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/themety/dnjs/issues"
+  },
+  "homepage": "https://github.com/themety/dnjs#readme",
   "type": "module",
   "engines": {
     "node": ">=22.19"
