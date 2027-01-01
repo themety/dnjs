@@ -272,7 +272,10 @@ async function write(of: string, content: Uint8Array): Promise<void> {
     if (!hasCode(error, 'ENOENT')) {
       throw error;
     }
-    // Fails for a link that leads nowhere, which is there after all.
+    // On Windows `wx` creates what a link leads to instead of failing.
+    if (await find(target)) {
+      throw fileError('exists', of);
+    }
     await fs.writeFile(raw, content, { flag: 'wx' });
     return;
   }
