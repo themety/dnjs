@@ -1,6 +1,6 @@
 // The colors of the shown lines. The pager reads only what is near; a language needs the whole text, read
 // beside it, and a line is found in that by the byte it begins at.
-import type { HighlightedText, Token } from 'dnjs/plugins/highlighting/contract';
+import type { HighlightedText, Token } from 'dnjs-app/plugins/highlighting/contract';
 import { expandedIndexes, type Source } from './pager.ts';
 
 /** A larger file is shown without colors: the limit of the editor, which holds its text whole too. */

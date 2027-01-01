@@ -1,7 +1,7 @@
 // The drives, and moving a panel to one of them.
-import type { FileSystems } from 'dnjs/plugins/filesystems/contract';
-import type { PanelHandle } from 'dnjs/plugins/panels/contract';
-import type { Ui } from 'dnjs/plugins/ui/contract';
+import type { FileSystems } from 'dnjs-app/plugins/filesystems/contract';
+import type { PanelHandle } from 'dnjs-app/plugins/panels/contract';
+import type { Ui } from 'dnjs-app/plugins/ui/contract';
 import { askDrive } from './views/drive-dialog.view.ts';
 
 export interface Drive {

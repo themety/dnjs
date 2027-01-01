@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import type { App, LogRecord, Plugin } from 'dnjs/app';
+import type { App, LogRecord, Plugin } from 'dnjs-app/app';
 import { createKernel } from '../kernel.ts';
 import { settle, started } from './support.ts';
 

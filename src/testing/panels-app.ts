@@ -1,6 +1,6 @@
 // The application with the panels over a filesystem in memory, standing in for the local one.
 import assert from 'node:assert/strict';
-import type { App, Plugin } from 'dnjs/app';
+import type { App, Plugin } from 'dnjs-app/app';
 import { createKernel } from '../kernel/kernel.ts';
 import { filesystems as filesystemsPlugin } from '../plugins/filesystems/index.ts';
 import { input } from '../plugins/input/index.ts';

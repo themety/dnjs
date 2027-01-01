@@ -24,9 +24,12 @@ const pluginNames = readdirSync(new URL('./src/plugins', import.meta.url)).join(
 const leavesPlugin = (depth: number): Ban[] => [
   {
     regex: `^(\\.\\./){${depth}}(${pluginNames})(/|$)|^(\\.\\./){${depth + 1},}(kernel|plugins)(/|$)`,
-    message: "Import the kernel and other plugins' contracts by package path (dnjs/...).",
+    message: "Import the kernel and other plugins' contracts by package path (dnjs-app/...).",
   },
-  { group: ['dnjs/plugins/**', '!dnjs/plugins/*/contract'], message: 'Only the contract of a plugin is public.' },
+  {
+    group: ['dnjs-app/plugins/**', '!dnjs-app/plugins/*/contract'],
+    message: 'Only the contract of a plugin is public.',
+  },
 ];
 
 const restrict = (...patterns: Ban[]): DummyRuleMap => ({

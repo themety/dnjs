@@ -81,7 +81,7 @@ export interface TerminalBackend extends Terminal {
 /** One application event per input type: `terminal.key`, `terminal.resize` and so on. */
 type TerminalEvents = { [E in InputEvent as `terminal.${E['type']}`]: E };
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface BuiltinServices {
     terminal: Terminal;
   }

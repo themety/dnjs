@@ -1,5 +1,5 @@
 // Where to copy or move, and what to do about the files that are there already.
-import type { Ui } from 'dnjs/plugins/ui/contract';
+import type { Ui } from 'dnjs-app/plugins/ui/contract';
 import type { ExistingFiles } from '../operations/transfer.ts';
 
 export interface TransferRequest {

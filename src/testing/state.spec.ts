@@ -1,14 +1,14 @@
 // The state from one run of the application to the next.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import type { App, Plugin } from 'dnjs/app';
-import type { State } from 'dnjs/plugins/state/contract';
+import type { App, Plugin } from 'dnjs-app/app';
+import type { State } from 'dnjs-app/plugins/state/contract';
 import { createKernel } from '../kernel/kernel.ts';
 import { filesystems } from '../plugins/filesystems/index.ts';
 import { state } from '../plugins/state/index.ts';
 import { createMemoryFileSystem, type MemoryFileSystem } from './memory-fs.ts';
 
-declare module 'dnjs/plugins/state/contract' {
+declare module 'dnjs-app/plugins/state/contract' {
   interface SavedState {
     'probe.count': number;
   }

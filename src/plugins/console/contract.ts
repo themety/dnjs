@@ -1,6 +1,6 @@
 // The command line under the panels, and the console behind them.
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface Commands {
     /** Runs what the command line holds. */
     'console.run': void;

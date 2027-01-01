@@ -1,8 +1,8 @@
 // The screen as a user sees it: the terminal plugin, input, ui and plugins that add views.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import type { App, Plugin } from 'dnjs/app';
-import type { Placement, Surface, Widget } from 'dnjs/plugins/ui/contract';
+import type { App, Plugin } from 'dnjs-app/app';
+import type { Placement, Surface, Widget } from 'dnjs-app/plugins/ui/contract';
 import { createKernel } from '../kernel/kernel.ts';
 import { input } from '../plugins/input/index.ts';
 import { createTerminalPlugin } from '../plugins/pi-terminal/plugin.ts';
@@ -10,7 +10,7 @@ import { ui } from '../plugins/ui/index.ts';
 import { theme } from '../plugins/ui/theme.ts';
 import { createMemoryTerminal } from './memory-terminal.ts';
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface Commands {
     'ui.help': void;
   }

@@ -4,7 +4,7 @@ A single process: a small microkernel and built-in plugins, listed in `main.ts`.
 
 ## Kernel
 
-The kernel provides plugin activation, services, events, commands, and logging. Plugins see it as `App`, imported from `dnjs/app`. It knows nothing about the terminal, input, panels, or files.
+The kernel provides plugin activation, services, events, commands, and logging. Plugins see it as `App`, imported from `dnjs-app/app`. It knows nothing about the terminal, input, panels, or files.
 
 - **Services** are objects that one plugin provides and others use through a shared contract.
 - **Events** are broadcast to every subscriber.
@@ -32,8 +32,8 @@ The kernel catches errors of plugin code and reports them as events; the UI show
 
 - The order in `main.ts` is the dependency order. Dependency cycles are not allowed; a call in the opposite direction uses a command or an event.
 - A plugin takes its services at the start of `activate`, and releases what it holds in `deactivate`, called in reverse order. `canExit` lets it ask the user before quitting.
-- Plugins import each other's contracts, never implementations. A contract (`contract.ts`) holds types only and registers them by augmenting the `dnjs/app` module.
-- `dnjs/app` and contracts are imported by package path (`dnjs/...`), and only as types.
+- Plugins import each other's contracts, never implementations. A contract (`contract.ts`) holds types only and registers them by augmenting the `dnjs-app/app` module.
+- `dnjs-app/app` and contracts are imported by package path (`dnjs-app/...`), and only as types.
 
 There is no loader of external plugins yet.
 
@@ -62,7 +62,7 @@ flowchart TD
 src/
   main.ts        # list of built-in plugins
   run.ts         # kernel as a process: signals, fatal errors, exit code
-  kernel/        # index.ts is what plugins see, "dnjs/app"
+  kernel/        # index.ts is what plugins see, "dnjs-app/app"
   plugins/       # one folder per plugin
   testing/       # e2e tests, in-memory terminal and filesystem
 ```

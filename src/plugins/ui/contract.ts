@@ -1,7 +1,7 @@
 // What is on the screen: a tree of widgets, whose roots are the views plugins add. Only this plugin draws
 // frames on the terminal.
-import type { InputOf } from 'dnjs/plugins/input/contract';
-import type { Position, Style } from 'dnjs/plugins/pi-terminal/contract';
+import type { InputOf } from 'dnjs-app/plugins/input/contract';
+import type { Position, Style } from 'dnjs-app/plugins/pi-terminal/contract';
 
 /** A part of a text in another style, from `from` to `to` in its code units. */
 export interface Part {
@@ -316,7 +316,7 @@ export interface Ui extends Dialogs {
   measure(text: string): number;
 }
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface BuiltinServices {
     ui: Ui;
   }

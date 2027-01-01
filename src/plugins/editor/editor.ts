@@ -1,7 +1,7 @@
 // The editor while it is open: reading the file, saving it without losing anything, and leaving.
-import type { App } from 'dnjs/app';
-import type { HighlightedText } from 'dnjs/plugins/highlighting/contract';
-import type { InputOf } from 'dnjs/plugins/input/contract';
+import type { App } from 'dnjs-app/app';
+import type { HighlightedText } from 'dnjs-app/plugins/highlighting/contract';
+import type { InputOf } from 'dnjs-app/plugins/input/contract';
 import { createTextBuffer, type Line, type Move, type TextBuffer } from './buffer.ts';
 import { decode, encode, MAX_SIZE, TOO_LARGE } from './content.ts';
 import { createLayout } from './layout.ts';

@@ -1,6 +1,6 @@
 // The close button in the top left corner of a window, where Dos Navigator has its `[■]`, shown while the window
 // is the active one. The sign is one every monospace font has: a square from another font reaches into the bracket.
-import type { Style } from 'dnjs/plugins/pi-terminal/contract';
+import type { Style } from 'dnjs-app/plugins/pi-terminal/contract';
 import type { Widget } from '../contract.ts';
 
 /** Columns it takes. */

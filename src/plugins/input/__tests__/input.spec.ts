@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, mock, test } from 'node:test';
-import type { InputEvent } from 'dnjs/plugins/pi-terminal/contract';
+import type { InputEvent } from 'dnjs-app/plugins/pi-terminal/contract';
 import type { VoidCommand } from '../contract.ts';
 import { createInput } from '../input.ts';
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface Commands {
     'input.open': void;
     'input.quit': void;

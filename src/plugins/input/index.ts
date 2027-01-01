@@ -1,5 +1,5 @@
-import type { Plugin } from 'dnjs/app';
-import type {} from 'dnjs/plugins/pi-terminal/contract';
+import type { Plugin } from 'dnjs-app/app';
+import type {} from 'dnjs-app/plugins/pi-terminal/contract';
 import { createInput } from './input.ts';
 
 export const input: Plugin = {

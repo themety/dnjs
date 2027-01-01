@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import type { BigIntStats, Stats } from 'node:fs';
 import * as fs from 'node:fs/promises';
 import path from 'node:path';
-import type { Entry, FileErrorCode, FileInfo, FileSystemDriver, FileType } from 'dnjs/plugins/filesystems/contract';
+import type { Entry, FileErrorCode, FileInfo, FileSystemDriver, FileType } from 'dnjs-app/plugins/filesystems/contract';
 import { fileError, isFileError } from './error.ts';
 import { decodeName, encodePath } from './names.ts';
 import { stateDirectory } from './state-directory.ts';

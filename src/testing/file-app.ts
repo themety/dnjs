@@ -1,7 +1,7 @@
 // The application with the panels and file operations over a filesystem in memory, standing in for the local one.
 import assert from 'node:assert/strict';
 import { setImmediate, setTimeout } from 'node:timers/promises';
-import type { App, Plugin } from 'dnjs/app';
+import type { App, Plugin } from 'dnjs-app/app';
 import { createKernel } from '../kernel/kernel.ts';
 import { editor } from '../plugins/editor/index.ts';
 import { fileOperations } from '../plugins/file-operations/index.ts';

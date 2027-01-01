@@ -1,4 +1,4 @@
-import type { Plugin } from 'dnjs/app';
+import type { Plugin } from 'dnjs-app/app';
 import { createFileSystems } from './filesystems.ts';
 
 export const filesystems: Plugin = {

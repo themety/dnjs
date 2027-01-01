@@ -1,5 +1,5 @@
 // A terminal without a terminal: frames are kept, input is sent by the test.
-import type { Frame, InputEvent, Size, TerminalBackend } from 'dnjs/plugins/pi-terminal/contract';
+import type { Frame, InputEvent, Size, TerminalBackend } from 'dnjs-app/plugins/pi-terminal/contract';
 import { measure } from '../plugins/pi-terminal/measure.ts';
 
 export interface MemoryTerminal extends TerminalBackend {

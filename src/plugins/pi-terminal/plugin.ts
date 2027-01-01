@@ -1,5 +1,5 @@
 // What every terminal plugin does with its backend, in the application and in tests.
-import type { App, Plugin } from 'dnjs/app';
+import type { App, Plugin } from 'dnjs-app/app';
 import type { Terminal, TerminalBackend } from './contract.ts';
 
 /** `create` runs at activation, so a missing terminal fails the start. */

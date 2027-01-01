@@ -1,9 +1,9 @@
-import type { Plugin } from 'dnjs/app';
-import type {} from 'dnjs/plugins/filesystems/contract';
-import type {} from 'dnjs/plugins/input/contract';
-import type { PanelFooter, PanelHandle } from 'dnjs/plugins/panels/contract';
-import type {} from 'dnjs/plugins/state/contract';
-import type {} from 'dnjs/plugins/ui/contract';
+import type { Plugin } from 'dnjs-app/app';
+import type {} from 'dnjs-app/plugins/filesystems/contract';
+import type {} from 'dnjs-app/plugins/input/contract';
+import type { PanelFooter, PanelHandle } from 'dnjs-app/plugins/panels/contract';
+import type {} from 'dnjs-app/plugins/state/contract';
+import type {} from 'dnjs-app/plugins/ui/contract';
 import { registerCommands } from './commands/index.ts';
 import { createPanelPair } from './pair.ts';
 import type { Panel } from './panel.ts';

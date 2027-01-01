@@ -1,6 +1,6 @@
 // The state of one panel: where it is, what is there, and the cursor. Drawing is in views/panel.view.ts.
-import type { Entry, FileSystems } from 'dnjs/plugins/filesystems/contract';
-import type { Outcome } from 'dnjs/plugins/panels/contract';
+import type { Entry, FileSystems } from 'dnjs-app/plugins/filesystems/contract';
+import type { Outcome } from 'dnjs-app/plugins/panels/contract';
 import { extensionOf } from './highlight.ts';
 
 export interface Item {

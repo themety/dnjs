@@ -1,5 +1,5 @@
 // The file of the state: one JSON object, a property for every key.
-import type { FileSystems } from 'dnjs/plugins/filesystems/contract';
+import type { FileSystems } from 'dnjs-app/plugins/filesystems/contract';
 
 const FILE = 'state.json';
 /** Far more than the file should ever hold. */

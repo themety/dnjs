@@ -1,5 +1,5 @@
 // The list of drives: one row each, chosen with the arrows, the pointer, or the letter of the drive.
-import type { Choice, Ui } from 'dnjs/plugins/ui/contract';
+import type { Choice, Ui } from 'dnjs-app/plugins/ui/contract';
 
 /** The chosen value, `undefined` when dismissed; `current` is selected at first. */
 export async function askDrive(

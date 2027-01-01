@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import type { App, Plugin } from 'dnjs/app';
-import type { InputEvent } from 'dnjs/plugins/pi-terminal/contract';
+import type { App, Plugin } from 'dnjs-app/app';
+import type { InputEvent } from 'dnjs-app/plugins/pi-terminal/contract';
 import { createKernel } from '../kernel/kernel.ts';
 import { createMemoryTerminal } from './memory-terminal.ts';
 import { createTerminalPlugin } from '../plugins/pi-terminal/plugin.ts';

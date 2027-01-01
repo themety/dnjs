@@ -1,4 +1,4 @@
-import type { InputService } from 'dnjs/plugins/input/contract';
+import type { InputService } from 'dnjs-app/plugins/input/contract';
 import type { Editor } from '../editor.ts';
 import { closeCommand } from './close.command.ts';
 import { openCommand } from './open.command.ts';

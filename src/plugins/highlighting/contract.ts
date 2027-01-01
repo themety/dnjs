@@ -43,7 +43,7 @@ export interface Highlighting {
   open(name: string, lines: readonly string[], changed: () => void): HighlightedText | undefined;
 }
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface BuiltinServices {
     highlighting: Highlighting;
   }

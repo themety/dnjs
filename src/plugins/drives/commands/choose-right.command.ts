@@ -1,4 +1,4 @@
-import type { CommandDefinition } from 'dnjs/plugins/input/contract';
+import type { CommandDefinition } from 'dnjs-app/plugins/input/contract';
 import type { DriveTarget } from './utils/drive-target.ts';
 
 export const chooseRightCommand: CommandDefinition<DriveTarget> = {

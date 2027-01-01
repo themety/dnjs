@@ -19,7 +19,7 @@ export interface State {
   set<K extends keyof SavedState>(key: K, value: SavedState[K]): void;
 }
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface BuiltinServices {
     state: State;
   }

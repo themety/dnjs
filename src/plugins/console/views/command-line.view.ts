@@ -1,5 +1,5 @@
 // The command line: the directory of the active panel as the prompt, and the line that is typed.
-import type { LineEditor, Theme, View } from 'dnjs/plugins/ui/contract';
+import type { LineEditor, Theme, View } from 'dnjs-app/plugins/ui/contract';
 
 export interface CommandLineOptions {
   readonly line: LineEditor;

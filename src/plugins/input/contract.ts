@@ -1,6 +1,6 @@
 // Who gets a key, a character or a click. Plugins register here; only this plugin listens to the terminal.
-import type { Commands } from 'dnjs/app';
-import type { InputEvent, Position } from 'dnjs/plugins/pi-terminal/contract';
+import type { Commands } from 'dnjs-app/app';
+import type { InputEvent, Position } from 'dnjs-app/plugins/pi-terminal/contract';
 
 /** `resize` is not input: it goes to whoever draws. */
 export type InputType = Exclude<InputEvent['type'], 'resize'>;
@@ -63,7 +63,7 @@ export interface InputService {
   setPointerResolver(resolve: PointerResolver): void;
 }
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface BuiltinServices {
     input: InputService;
   }

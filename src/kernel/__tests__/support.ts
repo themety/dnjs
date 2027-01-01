@@ -1,8 +1,8 @@
 // Shared by the kernel specs.
-import type { App, Plugin } from 'dnjs/app';
+import type { App, Plugin } from 'dnjs-app/app';
 import { createKernel } from '../kernel.ts';
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface BuiltinServices {
     testGreeter: { greet(): string };
   }

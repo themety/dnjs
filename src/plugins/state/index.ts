@@ -1,6 +1,6 @@
-import type { Plugin } from 'dnjs/app';
-import type {} from 'dnjs/plugins/filesystems/contract';
-import type {} from 'dnjs/plugins/state/contract';
+import type { Plugin } from 'dnjs-app/app';
+import type {} from 'dnjs-app/plugins/filesystems/contract';
+import type {} from 'dnjs-app/plugins/state/contract';
 import { readStore, writeStore } from './store.ts';
 
 /** Set by the activation, for the way out. */

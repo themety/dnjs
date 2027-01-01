@@ -1,6 +1,6 @@
 // The widget tree of one frame: drawing it, and finding who gets the pointer.
-import type { InputOf } from 'dnjs/plugins/input/contract';
-import type { Position } from 'dnjs/plugins/pi-terminal/contract';
+import type { InputOf } from 'dnjs-app/plugins/input/contract';
+import type { Position } from 'dnjs-app/plugins/pi-terminal/contract';
 import type { Placement, Surface, Widget } from './contract.ts';
 
 /** A widget as drawn. */

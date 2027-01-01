@@ -1,7 +1,7 @@
 # DNJS
 
 [![check](https://github.com/themety/dnjs/actions/workflows/check.yml/badge.svg?branch=master)](https://github.com/themety/dnjs/actions/workflows/check.yml)
-[![npm version](https://img.shields.io/npm/v/dnjs)](https://www.npmjs.com/package/dnjs)
+[![npm version](https://img.shields.io/npm/v/dnjs-app)](https://www.npmjs.com/package/dnjs-app)
 
 A dual-panel terminal file manager for Node.js, inspired by Dos Navigator.
 
@@ -26,7 +26,7 @@ Linux, Windows, or macOS with Node.js 22.19 or newer.
 To install or upgrade:
 
 ```sh
-npm install -g dnjs
+npm install -g dnjs-app
 ```
 
 Then run `dnjs` in a terminal.

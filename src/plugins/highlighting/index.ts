@@ -1,5 +1,5 @@
-import type { Plugin } from 'dnjs/app';
-import type { HighlightedText } from 'dnjs/plugins/highlighting/contract';
+import type { Plugin } from 'dnjs-app/app';
+import type { HighlightedText } from 'dnjs-app/plugins/highlighting/contract';
 import { languageOf } from './languages.ts';
 import { createHighlightedText } from './text.ts';
 

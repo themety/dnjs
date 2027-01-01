@@ -1,5 +1,5 @@
 // The two file panels, as other plugins see them.
-import type { Widget } from 'dnjs/plugins/ui/contract';
+import type { Widget } from 'dnjs-app/plugins/ui/contract';
 
 /** What became of a move to another directory; `superseded` by a later one before it was read. */
 export type Outcome = 'shown' | 'failed' | 'superseded';
@@ -44,7 +44,7 @@ export interface Panels {
   focus(location: string): void;
 }
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface BuiltinServices {
     panels: Panels;
   }
@@ -73,7 +73,7 @@ declare module 'dnjs/app' {
   }
 }
 
-declare module 'dnjs/plugins/state/contract' {
+declare module 'dnjs-app/plugins/state/contract' {
   interface SavedState {
     /** The directory of the right panel; the left one opens where the application was started. */
     'panels.right': string;

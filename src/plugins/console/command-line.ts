@@ -1,7 +1,7 @@
 // What the command line does: its keys, running what it holds, and going to the console and back.
-import type { App } from 'dnjs/app';
-import type { InputOf } from 'dnjs/plugins/input/contract';
-import type { LineEditor, View } from 'dnjs/plugins/ui/contract';
+import type { App } from 'dnjs-app/app';
+import type { InputOf } from 'dnjs-app/plugins/input/contract';
+import type { LineEditor, View } from 'dnjs-app/plugins/ui/contract';
 import { cdTarget } from './cd.ts';
 import { createHistory } from './history.ts';
 import type { RunCommand } from './shell.ts';

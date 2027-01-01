@@ -1,5 +1,5 @@
 // The routing of input to contexts, without the kernel and the terminal.
-import type { InputEvent } from 'dnjs/plugins/pi-terminal/contract';
+import type { InputEvent } from 'dnjs-app/plugins/pi-terminal/contract';
 import type { Binding, InputService, InputType, PointerResolver, VoidCommand } from './contract.ts';
 
 export interface Input {

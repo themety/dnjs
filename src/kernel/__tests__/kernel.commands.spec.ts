@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import type { App } from 'dnjs/app';
+import type { App } from 'dnjs-app/app';
 import { noop, started } from './support.ts';
 
 describe('commands', () => {

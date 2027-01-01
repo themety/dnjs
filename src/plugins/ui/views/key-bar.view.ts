@@ -1,5 +1,5 @@
 // The function-key bar: one row with the keys that have something to say, function keys and combinations.
-import type { Binding, InputService, VoidCommand } from 'dnjs/plugins/input/contract';
+import type { Binding, InputService, VoidCommand } from 'dnjs-app/plugins/input/contract';
 import type { Surface, Theme, View } from '../contract.ts';
 import { widthOf } from '../surface.ts';
 

@@ -1,6 +1,6 @@
 // The layout of the screen: where the views are, which are the roots of the widget tree.
-import type { InputOf } from 'dnjs/plugins/input/contract';
-import type { Frame, Position, Size, Style } from 'dnjs/plugins/pi-terminal/contract';
+import type { InputOf } from 'dnjs-app/plugins/input/contract';
+import type { Frame, Position, Size, Style } from 'dnjs-app/plugins/pi-terminal/contract';
 import type { Surface, Theme, View, Widget } from './contract.ts';
 import { createCanvas } from './surface.ts';
 import { contains, deliver, drawTree, type Node } from './tree.ts';

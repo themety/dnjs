@@ -1,4 +1,4 @@
-import type { InputService } from 'dnjs/plugins/input/contract';
+import type { InputService } from 'dnjs-app/plugins/input/contract';
 import { copyCommand } from './copy.command.ts';
 import { createDirectoryCommand } from './create-directory.command.ts';
 import { deleteCommand } from './delete.command.ts';

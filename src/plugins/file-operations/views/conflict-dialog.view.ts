@@ -1,5 +1,5 @@
 // What to do about a file that is there already.
-import type { App } from 'dnjs/app';
+import type { App } from 'dnjs-app/app';
 import type { TransferQuestions } from '../operations/transfer.ts';
 import { printable } from '../utils/questions.ts';
 

@@ -1,8 +1,8 @@
 // Modal dialogs as a user works with them: keys, typing and clicks on the in-memory terminal.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import type { App, Plugin } from 'dnjs/app';
-import type { DialogItem } from 'dnjs/plugins/ui/contract';
+import type { App, Plugin } from 'dnjs-app/app';
+import type { DialogItem } from 'dnjs-app/plugins/ui/contract';
 import { createKernel } from '../kernel/kernel.ts';
 import { input } from '../plugins/input/index.ts';
 import { createTerminalPlugin } from '../plugins/pi-terminal/plugin.ts';

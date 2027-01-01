@@ -1,6 +1,6 @@
 // Operations on files, started from what the panels show.
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface Commands {
     /** Asks where to and copies what is marked or under the cursor in the active panel. */
     'file.copy': void;

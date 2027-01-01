@@ -1,13 +1,13 @@
 // From the bytes of a key to the command it runs: the terminal plugin, the kernel and the input plugin.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import type { Plugin } from 'dnjs/app';
+import type { Plugin } from 'dnjs-app/app';
 import { createKernel } from '../kernel/kernel.ts';
 import { input } from '../plugins/input/index.ts';
 import { createTerminalPlugin } from '../plugins/pi-terminal/plugin.ts';
 import { createMemoryTerminal } from './memory-terminal.ts';
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface Commands {
     'input.copy': void;
   }

@@ -1,4 +1,4 @@
-import type { CommandDefinition } from 'dnjs/plugins/input/contract';
+import type { CommandDefinition } from 'dnjs-app/plugins/input/contract';
 import { type RemovalQuestions, removeTree } from '../operations/remove.ts';
 import { failureQuestion, printable } from '../utils/questions.ts';
 import type { Services } from './utils/services.ts';

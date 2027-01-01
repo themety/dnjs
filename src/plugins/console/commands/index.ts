@@ -1,4 +1,4 @@
-import type { InputService } from 'dnjs/plugins/input/contract';
+import type { InputService } from 'dnjs-app/plugins/input/contract';
 import type { CommandLine } from '../command-line.ts';
 import { nextCommand } from './next.command.ts';
 import { previousCommand } from './previous.command.ts';

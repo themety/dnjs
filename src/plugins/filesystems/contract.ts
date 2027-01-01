@@ -135,7 +135,7 @@ export interface FileSystems extends FileSystem {
   describe(error: unknown): string;
 }
 
-declare module 'dnjs/app' {
+declare module 'dnjs-app/app' {
   interface BuiltinServices {
     filesystems: FileSystems;
   }

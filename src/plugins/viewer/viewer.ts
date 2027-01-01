@@ -1,5 +1,5 @@
 // The viewer while it is open: which file, how far into it, and leaving it.
-import type { App } from 'dnjs/app';
+import type { App } from 'dnjs-app/app';
 import { type Coloring, createColoring, MAX_SIZE } from './coloring.ts';
 import { createPager, type Pager } from './pager.ts';
 import { createViewerView } from './views/viewer.view.ts';

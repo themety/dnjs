@@ -1,5 +1,5 @@
 // Drawing into the cells of one frame.
-import type { Cell, Frame, Position, Style } from 'dnjs/plugins/pi-terminal/contract';
+import type { Cell, Frame, Position, Style } from 'dnjs-app/plugins/pi-terminal/contract';
 import type { Part, Surface } from './contract.ts';
 
 export interface Canvas {

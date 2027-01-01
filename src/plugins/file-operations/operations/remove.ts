@@ -1,5 +1,5 @@
 // Removing files and directories with everything in them, asking where a choice is needed.
-import type { FileSystems, FileType } from 'dnjs/plugins/filesystems/contract';
+import type { FileSystems, FileType } from 'dnjs-app/plugins/filesystems/contract';
 import { type AskFailure, createAttempt } from './attempt.ts';
 
 export interface RemovalQuestions {

@@ -1,4 +1,4 @@
-import type { PanelHandle } from 'dnjs/plugins/panels/contract';
+import type { PanelHandle } from 'dnjs-app/plugins/panels/contract';
 
 /** What the commands work with. */
 export interface DriveTarget {

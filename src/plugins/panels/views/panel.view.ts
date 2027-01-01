@@ -1,7 +1,7 @@
 // One file panel: the frame with the path, the columns, a line about the item under the cursor, and what the
 // pointer does in it.
-import type { PanelFooter } from 'dnjs/plugins/panels/contract';
-import type { Format, Surface, Theme, Widget } from 'dnjs/plugins/ui/contract';
+import type { PanelFooter } from 'dnjs-app/plugins/panels/contract';
+import type { Format, Surface, Theme, Widget } from 'dnjs-app/plugins/ui/contract';
 import { groupOf } from '../highlight.ts';
 import type { Item, Panel, SortKey } from '../panel.ts';
 

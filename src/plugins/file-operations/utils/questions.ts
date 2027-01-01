@@ -1,5 +1,5 @@
 // What the commands ask and show in the same way.
-import type { App } from 'dnjs/app';
+import type { App } from 'dnjs-app/app';
 import type { AskFailure } from '../operations/attempt.ts';
 
 /** The dialog about a step of an operation that failed; dismissing it ends the operation. */

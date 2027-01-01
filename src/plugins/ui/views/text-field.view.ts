@@ -1,5 +1,5 @@
 // A line of text being edited, and how it looks.
-import type { Style } from 'dnjs/plugins/pi-terminal/contract';
+import type { Style } from 'dnjs-app/plugins/pi-terminal/contract';
 import type { LineEditor, Theme } from '../contract.ts';
 import { graphemes, widthOf } from '../surface.ts';
 

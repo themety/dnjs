@@ -1,6 +1,6 @@
-import type { Plugin } from 'dnjs/app';
-import type {} from 'dnjs/plugins/input/contract';
-import type { Size } from 'dnjs/plugins/pi-terminal/contract';
+import type { Plugin } from 'dnjs-app/app';
+import type {} from 'dnjs-app/plugins/input/contract';
+import type { Size } from 'dnjs-app/plugins/pi-terminal/contract';
 import { registerCommands } from './commands/index.ts';
 import { createDialogs } from './dialogs.ts';
 import { format } from './format.ts';

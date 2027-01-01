@@ -1,6 +1,6 @@
 // The window of the editor: the lines around the cursor, which stays in sight.
-import type { Slice, Token } from 'dnjs/plugins/highlighting/contract';
-import type { Theme, View, Widget, Widgets } from 'dnjs/plugins/ui/contract';
+import type { Slice, Token } from 'dnjs-app/plugins/highlighting/contract';
+import type { Theme, View, Widget, Widgets } from 'dnjs-app/plugins/ui/contract';
 import type { TextBuffer } from '../buffer.ts';
 import type { Layout } from '../layout.ts';
 

@@ -1,5 +1,5 @@
 // The modal dialogs: which are open, and what the keyboard does in the one on top.
-import type { InputOf, InputService } from 'dnjs/plugins/input/contract';
+import type { InputOf, InputService } from 'dnjs-app/plugins/input/contract';
 import type { DialogItem, Dialogs, DialogOptions, OpenDialog, Theme, View, Widgets } from './contract.ts';
 import { createDialogView } from './views/dialog.view.ts';
 

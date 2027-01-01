@@ -1,9 +1,9 @@
 // The panels over the filesystem facade, and on the screen.
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import type { App, Plugin } from 'dnjs/app';
-import type { Entry } from 'dnjs/plugins/filesystems/contract';
-import type { Surface } from 'dnjs/plugins/ui/contract';
+import type { App, Plugin } from 'dnjs-app/app';
+import type { Entry } from 'dnjs-app/plugins/filesystems/contract';
+import type { Surface } from 'dnjs-app/plugins/ui/contract';
 import { createKernel } from '../kernel/kernel.ts';
 import { createFileSystems } from '../plugins/filesystems/filesystems.ts';
 import { filesystems as filesystemsPlugin } from '../plugins/filesystems/index.ts';

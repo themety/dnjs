@@ -1,6 +1,6 @@
 // A filesystem in memory with POSIX paths. It behaves as the local one does; filesystem.spec.ts holds both to that.
 import { posix } from 'node:path';
-import type { Entry, FileInfo, FileSystemDriver } from 'dnjs/plugins/filesystems/contract';
+import type { Entry, FileInfo, FileSystemDriver } from 'dnjs-app/plugins/filesystems/contract';
 import { fileError } from '../plugins/local-fs/error.ts';
 
 type Item = { modified: Date } & (

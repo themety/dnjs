@@ -1,4 +1,4 @@
-// What the kernel offers to plugins, imported by them as "dnjs/app". Types only.
+// What the kernel offers to plugins, imported by them as "dnjs-app/app". Types only.
 
 /** Augmented by the contract of every plugin that provides a service. */
 export interface BuiltinServices {}

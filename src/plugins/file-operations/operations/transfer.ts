@@ -1,5 +1,5 @@
 // Copying and moving files and directories with everything in them, asking where a choice is needed.
-import type { FileErrorCode, FileInfo, FileSystems, FileType } from 'dnjs/plugins/filesystems/contract';
+import type { FileErrorCode, FileInfo, FileSystems, FileType } from 'dnjs-app/plugins/filesystems/contract';
 import { type AskFailure, createAttempt } from './attempt.ts';
 
 export type TransferKind = 'copy' | 'move';

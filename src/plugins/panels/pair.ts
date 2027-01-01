@@ -1,5 +1,5 @@
 // The two panels and which of them has the focus.
-import type { FileSystems } from 'dnjs/plugins/filesystems/contract';
+import type { FileSystems } from 'dnjs-app/plugins/filesystems/contract';
 import { createPanel, type Panel } from './panel.ts';
 
 export interface PanelPair {

@@ -1,6 +1,6 @@
 // The window of the viewer: the path in its frame, the lines of the file, and how far into it they are.
-import type { Token } from 'dnjs/plugins/highlighting/contract';
-import type { Theme, View, Widget, Widgets } from 'dnjs/plugins/ui/contract';
+import type { Token } from 'dnjs-app/plugins/highlighting/contract';
+import type { Theme, View, Widget, Widgets } from 'dnjs-app/plugins/ui/contract';
 
 /** Rows the wheel moves by. */
 const WHEEL = 3;

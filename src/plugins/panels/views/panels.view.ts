@@ -1,5 +1,5 @@
 // The two panels side by side.
-import type { View } from 'dnjs/plugins/ui/contract';
+import type { View } from 'dnjs-app/plugins/ui/contract';
 import type { Panel } from '../panel.ts';
 import { createPanelView, type PanelViewOptions } from './panel.view.ts';
 

@@ -1,5 +1,5 @@
 // What is shown instead of everything else in a terminal too small to work in.
-import type { Size } from 'dnjs/plugins/pi-terminal/contract';
+import type { Size } from 'dnjs-app/plugins/pi-terminal/contract';
 import type { Theme, Widget } from '../contract.ts';
 
 export const MIN_SIZE: Size = { columns: 40, rows: 10 };

@@ -1,7 +1,7 @@
 // The drives on the bottom frame of a panel, as DN shows them: `[ C D ]`, or `[CD]` where that is too wide, the
 // drive of the panel lit. A click on a letter goes there.
-import type { PanelFooter, PanelHandle } from 'dnjs/plugins/panels/contract';
-import type { Theme } from 'dnjs/plugins/ui/contract';
+import type { PanelFooter, PanelHandle } from 'dnjs-app/plugins/panels/contract';
+import type { Theme } from 'dnjs-app/plugins/ui/contract';
 import type { Drive, Drives } from '../drives.ts';
 
 export function createDriveLine(panel: PanelHandle, drives: Drives, theme: Theme): PanelFooter {

@@ -1,4 +1,4 @@
-import type { InputService } from 'dnjs/plugins/input/contract';
+import type { InputService } from 'dnjs-app/plugins/input/contract';
 import type { PanelPair } from '../pair.ts';
 import { downCommand } from './down.command.ts';
 import { firstCommand } from './first.command.ts';
