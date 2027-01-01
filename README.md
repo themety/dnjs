@@ -1,5 +1,8 @@
 # DNJS
 
+[![check](https://github.com/themety/dnjs/actions/workflows/check.yml/badge.svg?branch=master)](https://github.com/themety/dnjs/actions/workflows/check.yml)
+[![npm version](https://img.shields.io/npm/v/dnjs)](https://www.npmjs.com/package/dnjs)
+
 A dual-panel terminal file manager for Node.js, inspired by Dos Navigator.
 
 > **Early version.** DNJS copies, moves, and deletes files. Keep backups of anything important.
@@ -16,16 +19,14 @@ A dual-panel terminal file manager for Node.js, inspired by Dos Navigator.
 
 ## Requirements
 
-Node.js 22.19 or newer.
+Linux, Windows, or macOS with Node.js 22.19 or newer.
 
 ## Installation
 
-DNJS is not published to npm yet. Build it from a clone of the repository:
+To install or upgrade:
 
 ```sh
-npm ci
-npm run build
-npm install -g .
+npm install -g dnjs
 ```
 
 Then run `dnjs` in a terminal.
@@ -50,6 +51,7 @@ If the terminal takes a function key for itself, press Esc and then the digit. A
 ## Development
 
 ```sh
+npm ci
 npm start        # run from source
 npm run check    # types, lint, formatting, tests
 ```
