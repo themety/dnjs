@@ -1,7 +1,6 @@
 {
   "name": "dnjs",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "DNJS Dual-panel terminal file manager",
   "license": "MIT",
   "repository": {
@@ -74,5 +73,14 @@
     "@lezer/rust": "1.0.3",
     "@lezer/xml": "1.0.7",
     "@lezer/yaml": "1.1.0"
-  }
+  },
+  "keywords": [
+    "file-manager",
+    "terminal",
+    "tui",
+    "cli",
+    "dual-panel",
+    "dos-navigator",
+    "midnight-commander"
+  ]
 }
