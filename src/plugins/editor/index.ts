@@ -1,0 +1,32 @@
+import type { Plugin } from 'dnjs/app';
+import type {} from 'dnjs/plugins/editor/contract';
+import type {} from 'dnjs/plugins/filesystems/contract';
+import type {} from 'dnjs/plugins/highlighting/contract';
+import type {} from 'dnjs/plugins/input/contract';
+import type {} from 'dnjs/plugins/panels/contract';
+import type {} from 'dnjs/plugins/ui/contract';
+import { registerCommands } from './commands/index.ts';
+import { createEditor } from './editor.ts';
+
+export const editor: Plugin = {
+  id: 'editor',
+  activate(app) {
+    const { filesystems, highlighting, input, panels, ui } = app;
+    const edit = createEditor({
+      exit: () => app.exit(),
+      filesystems,
+      highlighting,
+      input,
+      panels,
+      ui,
+    });
+    input.on('editor', 'key', (event) => edit.key(event));
+    input.on('editor', 'text', ({ text, original }) => {
+      edit.type(original ?? text);
+      return true;
+    });
+    // A terminal too small to show the question would quit over the changes.
+    input.on('tooSmall', 'key', ({ key, alt }) => edit.modified && (key === 'f10' || (alt && key === 'x')));
+    registerCommands(input, edit);
+  },
+};

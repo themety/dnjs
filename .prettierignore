@@ -1,0 +1,4 @@
+# Documents keep the formatting of their authors.
+*.md
+dist/
+bundle/

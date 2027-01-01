@@ -1,0 +1,69 @@
+{
+  "name": "dnjs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "DNJS Dual-panel terminal file manager",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "bin": {
+    "dnjs": "dist/main.js"
+  },
+  "exports": {
+    "./app": {
+      "dnjs-source": "./src/kernel/index.ts",
+      "types": "./dist/kernel/index.d.ts",
+      "default": "./dist/kernel/index.js"
+    },
+    "./plugins/*/contract": {
+      "dnjs-source": "./src/plugins/*/contract.ts",
+      "types": "./dist/plugins/*/contract.d.ts",
+      "default": "./dist/plugins/*/contract.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "start": "node src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "bundle": "node scripts/bundle.ts",
+    "typecheck": "tsc",
+    "lint": "oxlint --type-aware --deny-warnings src lint scripts oxlint.config.ts",
+    "test": "node --test \"src/**/*.spec.ts\"",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "prebuild": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:fix": "oxlint --type-aware --fix src lint scripts oxlint.config.ts"
+  },
+  "devDependencies": {
+    "@oxlint/plugins": "1.99.0",
+    "@stylistic/eslint-plugin": "6.1.0",
+    "@types/node": "^22.20.8",
+    "esbuild": "0.28.2",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "prettier": "3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@earendil-works/pi-tui": "1.11.0",
+    "@lezer/common": "1.5.7",
+    "@lezer/cpp": "1.1.6",
+    "@lezer/css": "1.3.9",
+    "@lezer/go": "1.0.3",
+    "@lezer/highlight": "1.2.5",
+    "@lezer/html": "1.3.14",
+    "@lezer/java": "1.2.4",
+    "@lezer/javascript": "1.5.8",
+    "@lezer/json": "1.0.3",
+    "@lezer/markdown": "1.8.3",
+    "@lezer/python": "1.1.22",
+    "@lezer/rust": "1.0.3",
+    "@lezer/xml": "1.0.7",
+    "@lezer/yaml": "1.1.0"
+  }
+}
