@@ -4,6 +4,7 @@
 
 - [Architecture](docs/dev/architecture.md): kernel, plugins, input, terminal backend, filesystem.
 - [Key bindings](docs/dev/keybindings.md): the default keys.
+- [Contributing](CONTRIBUTING.md): branches, versions, releases.
 - [Backlog](docs/dev/backlog.md): ideas for later. Record new ideas there instead of implementing them.
 
 ## Instructions
