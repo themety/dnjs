@@ -11,6 +11,18 @@ export interface Events {
 
 export interface Commands {}
 
+/** A command without an argument, so that a key or a menu can run it. */
+export type VoidCommand = {
+  [K in keyof Commands]: [Commands[K]] extends [void] ? K : never;
+}[keyof Commands];
+
+/** A command and what it does: what a `commands/<name>.command.ts` file exports. */
+export interface CommandDefinition<T> {
+  readonly id: VoidCommand;
+  /** `target` is what it works with. */
+  readonly run: (target: T) => void | Promise<void>;
+}
+
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 
 export interface LogRecord {

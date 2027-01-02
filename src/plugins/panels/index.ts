@@ -5,6 +5,7 @@ import type { PanelFooter, PanelHandle } from 'dnjs-app/plugins/panels/contract'
 import type {} from 'dnjs-app/plugins/state/contract';
 import type {} from 'dnjs-app/plugins/ui/contract';
 import { registerCommands } from './commands/index.ts';
+import { registerKeys } from './contributions/keys.ts';
 import { createPanelPair } from './pair.ts';
 import type { Panel } from './panel.ts';
 import { createPanelsView } from './views/panels.view.ts';
@@ -121,7 +122,8 @@ export const panels: Plugin = {
     );
     input.focus(['panel', 'global']);
 
-    registerCommands(input, pair);
+    registerKeys(input);
+    registerCommands(app.commands, pair);
 
     app.events.on('app.started', async () => {
       await pair.refresh();

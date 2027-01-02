@@ -3,9 +3,13 @@ import type {} from 'dnjs-app/plugins/editor/contract';
 import type {} from 'dnjs-app/plugins/filesystems/contract';
 import type {} from 'dnjs-app/plugins/highlighting/contract';
 import type {} from 'dnjs-app/plugins/input/contract';
+import type {} from 'dnjs-app/plugins/menu/contract';
 import type {} from 'dnjs-app/plugins/panels/contract';
 import type {} from 'dnjs-app/plugins/ui/contract';
 import { registerCommands } from './commands/index.ts';
+import { registerKeys } from './contributions/keys.ts';
+import { registerKeyBar } from './contributions/key-bar.ts';
+import { registerMenu } from './contributions/menu.ts';
 import { createEditor } from './editor.ts';
 
 export const editor: Plugin = {
@@ -26,7 +30,10 @@ export const editor: Plugin = {
       return true;
     });
     // A terminal too small to show the question would quit over the changes.
-    input.on('tooSmall', 'key', ({ key, alt }) => edit.modified && (key === 'f10' || (alt && key === 'x')));
-    registerCommands(input, edit);
+    input.on('tooSmall', 'key', ({ key, alt }) => edit.modified && alt && key === 'x');
+    registerKeys(input);
+    registerKeyBar(ui.keyBar);
+    registerMenu(app.menu);
+    registerCommands(app.commands, edit);
   },
 };

@@ -46,6 +46,8 @@ export const theme: Theme = {
   driveCurrent: { fg: YELLOW, bg: DARK_GRAY },
   bar: { fg: BLACK, bg: LIGHT_GRAY },
   barKey: { fg: RED, bg: LIGHT_GRAY },
+  barSelected: { fg: BLACK, bg: GREEN },
+  barSelectedKey: { fg: RED, bg: GREEN },
   // The gray dialog.
   dialog: { fg: BLACK, bg: LIGHT_GRAY },
   dialogFrame: { fg: WHITE, bg: LIGHT_GRAY },

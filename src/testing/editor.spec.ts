@@ -66,7 +66,7 @@ describe('editor', () => {
     await open();
     assert.match(title(), /\[×\]═+ \/text ═+/);
     assert.equal(shown(), 'first\nsecond');
-    assert.equal(terminal.screen().at(-1)?.trimEnd(), ' F2 Save  F10 Close  Ctrl+Z Undo  Alt+X Quit');
+    assert.equal(terminal.screen().at(-1)?.trimEnd(), ' F2 Save  F10 Close  Ctrl+Z Undo');
     assert.deepEqual(terminal.frame?.cursor, { x: 1, y: 1 });
     await press('end');
     await type('!');

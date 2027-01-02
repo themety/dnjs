@@ -1,4 +1,4 @@
-import type { InputService } from 'dnjs-app/plugins/input/contract';
+import type { App } from 'dnjs-app/app';
 import type { PanelPair } from '../pair.ts';
 import { downCommand } from './down.command.ts';
 import { firstCommand } from './first.command.ts';
@@ -34,8 +34,8 @@ const commands = [
   sortSizeCommand,
 ];
 
-export function registerCommands(input: InputService, pair: PanelPair): void {
-  for (const command of commands) {
-    input.command(command, pair);
+export function registerCommands(registry: App['commands'], pair: PanelPair): void {
+  for (const { id, run } of commands) {
+    registry.register(id, () => run(pair));
   }
 }

@@ -1,11 +1,8 @@
-import type { CommandDefinition } from 'dnjs-app/plugins/input/contract';
+import type { CommandDefinition } from 'dnjs-app/app';
 import type { Services } from './utils/services.ts';
 
 export const createDirectoryCommand: CommandDefinition<Services> = {
   id: 'file.createDirectory',
-  contexts: ['panel'],
-  keys: ['f7'],
-  label: 'MkDir',
   run: createDirectory,
 };
 

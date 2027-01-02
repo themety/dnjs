@@ -5,6 +5,7 @@ import type { App, Plugin } from 'dnjs-app/app';
 import type { DialogItem } from 'dnjs-app/plugins/ui/contract';
 import { createKernel } from '../kernel/kernel.ts';
 import { input } from '../plugins/input/index.ts';
+import { menu } from '../plugins/menu/index.ts';
 import { createTerminalPlugin } from '../plugins/pi-terminal/plugin.ts';
 import { ui } from '../plugins/ui/index.ts';
 import { theme } from '../plugins/ui/theme.ts';
@@ -39,7 +40,10 @@ async function started(columns = 60, rows = 12) {
       });
     },
   };
-  const host = createKernel([input, createTerminalPlugin('memory-terminal', () => terminal), ui, probe], assert.fail);
+  const host = createKernel(
+    [input, menu, createTerminalPlugin('memory-terminal', () => terminal), ui, probe],
+    assert.fail,
+  );
   await host.start();
   await drawn();
   const screen = () => terminal.screen().join('\n');

@@ -1,4 +1,4 @@
-import type { CommandDefinition } from 'dnjs-app/plugins/input/contract';
+import type { CommandDefinition } from 'dnjs-app/app';
 import { type RemovalQuestions, removeTree } from '../operations/remove.ts';
 import { failureQuestion, printable } from '../utils/questions.ts';
 import type { Services } from './utils/services.ts';
@@ -7,9 +7,6 @@ const TITLE = 'Delete';
 
 export const deleteCommand: CommandDefinition<Services> = {
   id: 'file.delete',
-  contexts: ['panel'],
-  keys: ['f8'],
-  label: 'Delete',
   run: deleteSelection,
 };
 

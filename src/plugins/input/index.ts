@@ -7,7 +7,6 @@ export const input: Plugin = {
   activate(app) {
     const { service, receive } = createInput(
       (command) => void app.commands.execute(command),
-      (command, run) => app.commands.register(command, run),
       () => app.events.emit('input.changed'),
     );
     app.provide('input', service);

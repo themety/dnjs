@@ -1,6 +1,7 @@
 // The routing of input to contexts, without the kernel and the terminal.
 import type { InputEvent } from 'dnjs-app/plugins/pi-terminal/contract';
-import type { Binding, InputService, InputType, PointerResolver, VoidCommand } from './contract.ts';
+import type { VoidCommand } from 'dnjs-app/app';
+import type { Binding, InputService, InputType, PointerResolver } from './contract.ts';
 
 export interface Input {
   readonly service: InputService;
@@ -17,12 +18,7 @@ const NAMED_KEY =
 /** `space` or one character: alone they arrive as text, so only Ctrl or Alt makes them a key. */
 const TYPED_KEY = /^(space|.)$/u;
 
-/** `register` makes a command known to whoever `execute` asks; it returns the removal. */
-export function createInput(
-  execute: (command: VoidCommand) => void,
-  register: (command: VoidCommand, run: () => void | Promise<void>) => () => void,
-  changed: () => void = () => {},
-): Input {
+export function createInput(execute: (command: VoidCommand) => void, changed: () => void = () => {}): Input {
   const handlers = new Map<string, Set<{ run: Handler }>>();
   const bindings = new Map<string, Binding>();
   const chains: { contexts: readonly string[] }[] = [{ contexts: ['global'] }];
@@ -92,25 +88,9 @@ export function createInput(
         }
       };
     },
-    command({ id, contexts, keys, label, run }, target) {
-      const removals = [
-        register(id, () => run(target)),
-        ...contexts.flatMap((context) =>
-          keys.map((key) =>
-            service.bind({
-              context,
-              key,
-              command: id,
-              ...(label === undefined ? {} : { label }),
-            }),
-          ),
-        ),
-      ];
-      return () => {
-        for (const removal of removals) {
-          removal();
-        }
-      };
+    keys(command) {
+      const found = Array.from(bindings.values()).filter((binding) => binding.command === command);
+      return [...new Set(found.map(({ key }) => key))];
     },
     bindings() {
       const byKey = new Map<string, Binding>();
@@ -137,7 +117,7 @@ export function createInput(
       if (event.type === 'click' || event.type === 'wheel') {
         escapedAt = undefined;
         const contexts = active();
-        const under = resolvePointer?.({ x: event.x, y: event.y });
+        const under = resolvePointer?.({ x: event.x, y: event.y }, event.type);
         const from = under === undefined ? -1 : contexts.indexOf(under);
         if (from !== -1) {
           offer(event, contexts.slice(from));

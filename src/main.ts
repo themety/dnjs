@@ -9,6 +9,7 @@ import { filesystems } from './plugins/filesystems/index.ts';
 import { highlighting } from './plugins/highlighting/index.ts';
 import { input } from './plugins/input/index.ts';
 import { localFs } from './plugins/local-fs/index.ts';
+import { menu } from './plugins/menu/index.ts';
 import { panels } from './plugins/panels/index.ts';
 import { piTerminal } from './plugins/pi-terminal/index.ts';
 import { state } from './plugins/state/index.ts';
@@ -22,6 +23,7 @@ declare const DNJS_VERSION: string | undefined;
 /** Built-in plugins in dependency order. */
 const plugins: Plugin[] = [
   input,
+  menu,
   filesystems,
   localFs,
   state,
