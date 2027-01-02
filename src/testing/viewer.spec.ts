@@ -58,7 +58,7 @@ describe('viewer', () => {
     assert.equal(shown().length, 9);
     assert.match(terminal.screen().at(-2) ?? '', /═ \d+% ═╝$/);
     // F10 closes the window here, and quitting is left to its other key.
-    assert.equal(terminal.screen().at(-1)?.trimEnd(), ' F3 Close  Alt+X Quit');
+    assert.equal(terminal.screen().at(-1)?.trimEnd(), ' F3 Close');
     for (const key of ['escape', 'f3', 'f10']) {
       await press(key);
       assert.equal(screen(), panels, key);

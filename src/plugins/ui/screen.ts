@@ -14,8 +14,8 @@ export interface Screen {
   render(size: Size): Frame;
   /** Draws `widget` alone, as a frame of one row in the colors of the console. */
   renderLine(widget: Widget, columns: number): Frame;
-  /** The topmost view at `position`, as last drawn. */
-  viewAt(position: Position): View | undefined;
+  /** The topmost view at `position`, as last drawn; `top` views are not there for the wheel. */
+  viewAt(position: Position, type: 'click' | 'wheel'): View | undefined;
   /** Offers the pointer to the widgets of `view`, if that is the topmost view under it. */
   pointer(view: View, event: InputOf<'click' | 'wheel'>): boolean;
 }
@@ -53,29 +53,34 @@ export function createScreen(
   const place = (surface: Surface): Placed[] => {
     const all = Array.from(views, ({ view }) => view);
     let bottom = surface.height;
+    // A height that is not a whole number of rows would break the frame.
+    const rows = (view: View) => Math.max(0, Math.min(Math.floor(view.height ?? 1) || 0, bottom));
     // The first one added is the lowest.
     const below = all
       .filter((view) => view.area === 'bottom')
       .map((view) => {
-        // A height that is not a whole number of rows would break the frame.
-        const height = Math.max(0, Math.min(Math.floor(view.height ?? 1) || 0, bottom));
+        const height = rows(view);
         bottom -= height;
         return { view, surface: surface.region(0, bottom, surface.width, height) };
       });
     const main = all
       .filter((view) => view.area === 'main')
       .map((view) => ({ view, surface: surface.region(0, 0, surface.width, bottom) }));
+    const top = all
+      .filter((view) => view.area === 'top')
+      .map((view) => ({ view, surface: surface.region(0, 0, surface.width, rows(view)) }));
     surface.fill(0, 0, surface.width, bottom, theme.desktop, '░');
     // The first bottom view is the function-key bar, which nothing but a dialog covers.
     const bar = below[0]?.surface.height ?? 0;
     const full = all
       .filter((view) => view.area === 'full')
       .map((view) => ({ view, surface: surface.region(0, 0, surface.width, surface.height - bar) }));
-    const above = Array.from(modals, ({ view }) => ({ view, surface }));
-    return [...main, ...below, ...full, ...above];
+    const over = Array.from(modals, ({ view }) => ({ view, surface }));
+    return [...main, ...top, ...below, ...full, ...over];
   };
 
-  const topmost = (position: Position) => drawn.findLast((node) => contains(node, position));
+  const topmost = (position: Position, type: 'click' | 'wheel') =>
+    drawn.findLast((node) => (type === 'click' || node.widget.area !== 'top') && contains(node, position));
 
   return {
     add: (view) => insert(views, view),
@@ -104,9 +109,9 @@ export function createScreen(
       canvas.surface.restyle(0, 0, columns, 1, CONSOLE);
       return canvas.frame();
     },
-    viewAt: (position) => topmost(position)?.widget,
+    viewAt: (position, type) => topmost(position, type)?.widget,
     pointer(view, event) {
-      const node = topmost(event);
+      const node = topmost(event, event.type);
       return node?.widget === view && deliver(node, event);
     },
   };

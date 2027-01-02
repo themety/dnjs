@@ -81,6 +81,11 @@ export function createCommandLine(
       const echo = `${prompt()}${command}`;
       history.add(command);
       line.set('');
+      // A shell of its own would end, and leave the application as it is.
+      if (command === 'exit') {
+        void commands.execute('app.quit');
+        return;
+      }
       const target = cdTarget(command);
       if (target !== undefined) {
         ui.print(echo);

@@ -6,6 +6,7 @@ import type {} from 'dnjs-app/plugins/panels/contract';
 import type {} from 'dnjs-app/plugins/ui/contract';
 import { createCommandLine } from './command-line.ts';
 import { registerCommands } from './commands/index.ts';
+import { registerKeys } from './contributions/keys.ts';
 import { type RunCommand, runShell } from './shell.ts';
 
 /** `run` executes a command line on the terminal; tests give one that runs nothing. */
@@ -34,7 +35,8 @@ export function createConsole(run: RunCommand): Plugin {
         commandLine.type(text);
         return true;
       });
-      registerCommands(input, commandLine);
+      registerKeys(input);
+      registerCommands(app.commands, commandLine);
     },
   };
 }

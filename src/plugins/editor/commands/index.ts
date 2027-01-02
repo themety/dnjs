@@ -1,4 +1,4 @@
-import type { InputService } from 'dnjs-app/plugins/input/contract';
+import type { App } from 'dnjs-app/app';
 import type { Editor } from '../editor.ts';
 import { closeCommand } from './close.command.ts';
 import { openCommand } from './open.command.ts';
@@ -8,8 +8,8 @@ import { undoCommand } from './undo.command.ts';
 
 const commands = [openCommand, saveCommand, closeCommand, undoCommand, quitCommand];
 
-export function registerCommands(input: InputService, editor: Editor): void {
-  for (const command of commands) {
-    input.command(command, editor);
+export function registerCommands(registry: App['commands'], editor: Editor): void {
+  for (const { id, run } of commands) {
+    registry.register(id, () => run(editor));
   }
 }

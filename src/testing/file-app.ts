@@ -8,6 +8,7 @@ import { fileOperations } from '../plugins/file-operations/index.ts';
 import { filesystems } from '../plugins/filesystems/index.ts';
 import { highlighting } from '../plugins/highlighting/index.ts';
 import { input } from '../plugins/input/index.ts';
+import { menu } from '../plugins/menu/index.ts';
 import { panels } from '../plugins/panels/index.ts';
 import { state } from '../plugins/state/index.ts';
 import { createTerminalPlugin } from '../plugins/pi-terminal/plugin.ts';
@@ -19,7 +20,7 @@ import { createMemoryTerminal } from './memory-terminal.ts';
 /** Long enough for a new text of a progress window. */
 export const shown = () => setTimeout(60);
 
-export async function started(columns = 80, rows = 12) {
+export async function started(columns = 80, rows = 12, extensions: readonly Plugin[] = []) {
   const memory = createMemoryFileSystem('file');
   await memory.createDirectory('/sub');
   const terminal = createMemoryTerminal({ columns, rows });
@@ -34,7 +35,22 @@ export async function started(columns = 80, rows = 12) {
   };
   const terminalPlugin = createTerminalPlugin('memory-terminal', () => terminal);
   const host = createKernel(
-    [input, filesystems, fake, state, terminalPlugin, ui, panels, fileOperations, highlighting, viewer, editor, probe],
+    [
+      input,
+      menu,
+      filesystems,
+      fake,
+      state,
+      terminalPlugin,
+      ui,
+      panels,
+      fileOperations,
+      highlighting,
+      viewer,
+      editor,
+      ...extensions,
+      probe,
+    ],
     assert.fail,
   );
   await host.start();

@@ -5,6 +5,7 @@ import type {} from 'dnjs-app/plugins/input/contract';
 import type {} from 'dnjs-app/plugins/panels/contract';
 import type {} from 'dnjs-app/plugins/ui/contract';
 import { registerCommands } from './commands/index.ts';
+import { registerKeys } from './contributions/keys.ts';
 import { createDrives } from './drives.ts';
 import { createDriveLine } from './views/drive-line.view.ts';
 
@@ -19,6 +20,7 @@ export const drives: Plugin = {
       await list.update();
     });
     panels.addFooter((panel) => createDriveLine(panel, list, ui.theme));
-    registerCommands(input, { sides: panels.sides, choose: list.choose });
+    registerKeys(input);
+    registerCommands(app.commands, { sides: panels.sides, choose: list.choose });
   },
 };

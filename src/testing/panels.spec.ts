@@ -8,6 +8,7 @@ import { createKernel } from '../kernel/kernel.ts';
 import { createFileSystems } from '../plugins/filesystems/filesystems.ts';
 import { filesystems as filesystemsPlugin } from '../plugins/filesystems/index.ts';
 import { input } from '../plugins/input/index.ts';
+import { menu } from '../plugins/menu/index.ts';
 import { groupOf } from '../plugins/panels/highlight.ts';
 import { panels } from '../plugins/panels/index.ts';
 import { drawn, started } from './panels-app.ts';
@@ -613,7 +614,10 @@ async function session(memory: MemoryFileSystem, body: (app: App) => Promise<voi
     activate: (value) => value.filesystems.register(memory),
   };
   const terminalPlugin = createTerminalPlugin('memory-terminal', () => terminal);
-  const host = createKernel([input, filesystemsPlugin, fake, state, terminalPlugin, ui, panels, probe], assert.fail);
+  const host = createKernel(
+    [input, menu, filesystemsPlugin, fake, state, terminalPlugin, ui, panels, probe],
+    assert.fail,
+  );
   await host.start();
   await drawn();
   const opened = [app.panels.activeLocation, app.panels.otherLocation];

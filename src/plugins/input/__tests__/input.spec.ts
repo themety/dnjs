@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, mock, test } from 'node:test';
 import type { InputEvent } from 'dnjs-app/plugins/pi-terminal/contract';
-import type { VoidCommand } from '../contract.ts';
+import type { VoidCommand } from 'dnjs-app/app';
 import { createInput } from '../input.ts';
 
 declare module 'dnjs-app/app' {
@@ -57,14 +57,7 @@ const wheel = {
 
 function setup() {
   const executed: VoidCommand[] = [];
-  const registered = new Map<VoidCommand, () => void | Promise<void>>();
-  const input = createInput(
-    (command) => executed.push(command),
-    (command, run) => {
-      registered.set(command, run);
-      return () => void registered.delete(command);
-    },
-  );
+  const input = createInput((command) => executed.push(command));
   const seen: string[] = [];
   /** Records what is offered to `context` and takes it if `takes`. */
   const listen = (context: string, takes: boolean) =>
@@ -77,7 +70,6 @@ function setup() {
   return {
     ...input,
     executed,
-    registered,
     seen,
     listen,
   };
@@ -271,21 +263,23 @@ describe('input routing', () => {
 
   test('lists the bindings a key would reach, without shadowed ones', () => {
     const { service } = setup();
-    const bind = (context: string, name: string, label: string) =>
+    const bind = (context: string, name: string) =>
       service.bind({
         context,
         key: name,
         command: 'input.open',
-        label,
       });
-    bind('global', 'f1', 'global help');
-    bind('global', 'f10', 'quit');
-    bind('panel', 'f1', 'panel help');
-    bind('dialog', 'f2', 'ok');
+    bind('global', 'f1');
+    bind('global', 'f10');
+    bind('panel', 'f1');
+    bind('dialog', 'f2');
     service.focus(['panel', 'global']);
     assert.deepEqual(
-      service.bindings().map((binding) => binding.label),
-      ['panel help', 'quit'],
+      service.bindings().map((binding) => [binding.context, binding.key]),
+      [
+        ['panel', 'f1'],
+        ['global', 'f10'],
+      ],
     );
   });
 
@@ -335,39 +329,22 @@ describe('digits as function keys', () => {
   });
 });
 
-describe('command definitions', () => {
-  test('registers the command on its target and binds every key in every context, until removed', async () => {
-    const { service, receive, executed, registered } = setup();
-    const ran: string[] = [];
-    const remove = service.command(
-      {
-        id: 'input.quit',
-        contexts: ['panel', 'global'],
-        keys: ['f10', 'alt+x'],
-        label: 'Quit',
-        run: (target: string) => void ran.push(target),
-      },
-      'here',
-    );
-    await registered.get('input.quit')?.();
-    assert.deepEqual(ran, ['here']);
-    for (const context of ['panel', 'global']) {
-      const release = service.focus([context]);
-      receive(key('f10'));
-      receive(key('x', { alt: true }));
-      assert.deepEqual(
-        service.bindings().map((binding) => [binding.key, binding.label]),
-        [
-          ['f10', 'Quit'],
-          ['alt+x', 'Quit'],
-        ],
-      );
-      release();
-    }
-    assert.deepEqual(executed.splice(0), ['input.quit', 'input.quit', 'input.quit', 'input.quit']);
+describe('keys of a command', () => {
+  test('are listed from every context whatever has the focus, each once, until removed', () => {
+    const { service } = setup();
+    const bind = (context: string, name: string) =>
+      service.bind({
+        context,
+        key: name,
+        command: 'input.quit',
+      });
+    const remove = bind('panel', 'f10');
+    bind('global', 'f10');
+    bind('dialog', 'alt+x');
+    assert.deepEqual(service.keys('input.quit'), ['f10', 'alt+x']);
+    assert.deepEqual(service.keys('input.open'), []);
     remove();
-    receive(key('f10'));
-    assert.deepEqual([executed, registered.size, service.bindings()], [[], 0, []]);
+    assert.deepEqual(service.keys('input.quit'), ['f10', 'alt+x']);
   });
 });
 

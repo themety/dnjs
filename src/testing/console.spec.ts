@@ -10,6 +10,7 @@ import { createConsole } from '../plugins/console/index.ts';
 import { fileOperations } from '../plugins/file-operations/index.ts';
 import { filesystems } from '../plugins/filesystems/index.ts';
 import { input } from '../plugins/input/index.ts';
+import { menu } from '../plugins/menu/index.ts';
 import { panels } from '../plugins/panels/index.ts';
 import { state } from '../plugins/state/index.ts';
 import { createTerminalPlugin } from '../plugins/pi-terminal/plugin.ts';
@@ -51,7 +52,7 @@ async function started(columns = 80, rows = 12) {
   });
   const terminalPlugin = createTerminalPlugin('memory-terminal', () => terminal);
   const host = createKernel(
-    [input, filesystems, fake, state, terminalPlugin, ui, panels, fileOperations, commandConsole, probe],
+    [input, menu, filesystems, fake, state, terminalPlugin, ui, panels, fileOperations, commandConsole, probe],
     assert.fail,
   );
   await host.start();
@@ -349,10 +350,23 @@ describe('command line', () => {
     await host.shutdown();
   });
 
-  test('F10 quits from the console', async () => {
+  test('exit quits, from the panels and from the console, without a shell', async () => {
+    for (const inConsole of [false, true]) {
+      const { terminal, press, run, ran } = await started();
+      if (inConsole) {
+        await press('o', { ctrl: true });
+      }
+      await run(' exit ');
+      assert.deepEqual([terminal.state, ran], ['stopped', []], String(inConsole));
+    }
+  });
+
+  test('Alt+X quits from the console, F10 does not', async () => {
     const { terminal, press } = await started();
     await press('o', { ctrl: true });
     await press('f10');
+    assert.equal(terminal.state, 'hidden');
+    await press('x', { alt: true });
     assert.equal(terminal.state, 'stopped');
   });
 

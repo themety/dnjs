@@ -1,5 +1,6 @@
 // What is on the screen: a tree of widgets, whose roots are the views plugins add. Only this plugin draws
 // frames on the terminal.
+import type { VoidCommand } from 'dnjs-app/app';
 import type { InputOf } from 'dnjs-app/plugins/input/contract';
 import type { Position, Style } from 'dnjs-app/plugins/pi-terminal/contract';
 
@@ -65,11 +66,13 @@ export interface Placement {
 /** A widget at the root of the tree. */
 export interface View extends Widget {
   /**
-   * `bottom` views take rows of their own above the function-key bar; `main` gets the rest. A `full` view
-   * covers both, up to the bar, and hides whatever cursor is under it.
+   * `bottom` views take rows of their own above the function-key bar; `main` gets the rest. A `top` view lies
+   * over the first rows of `main` and takes none from it; the wheel
+   * goes past it. A `full` view covers all of them, up to the bar, and
+   * hides whatever cursor is under it.
    */
-  readonly area: 'main' | 'bottom' | 'full';
-  /** Rows of a `bottom` view. */
+  readonly area: 'top' | 'main' | 'bottom' | 'full';
+  /** Rows of a `top` or `bottom` view. */
   readonly height?: number;
   /** The input context through which the pointer reaches the view and its children. */
   readonly context: string;
@@ -107,6 +110,9 @@ export interface Theme {
   readonly driveCurrent: Style;
   readonly bar: Style;
   readonly barKey: Style;
+  /** The chosen title of the menu bar and item of a menu, and the letter in it. */
+  readonly barSelected: Style;
+  readonly barSelectedKey: Style;
   readonly dialog: Style;
   readonly dialogFrame: Style;
   /** The sign inside the close button of a window. */
@@ -269,7 +275,7 @@ export interface Progress {
  * it, Enter presses the button with the focus, or from elsewhere the one marked as default, Tab and the arrows
  * move the focus.
  */
-// A terminal too small for any of this has the input context `tooSmall` and no other; there F10 and Alt+X quit.
+// A terminal too small for any of this has the input context `tooSmall` and no other; there Alt+X quits.
 export interface Dialogs {
   /** A dialog made of items; `message`, `choose`, `prompt` and `progress` are the common ones. */
   open<T>(dialog: DialogOptions<T>): OpenDialog<T>;
@@ -291,7 +297,19 @@ export interface Format {
   readonly time: (date: Date) => string;
 }
 
+/** What the function-key bar says for a command; the button is there while a key of it can be pressed. */
+export interface KeyBarButton {
+  readonly command: VoidCommand;
+  readonly label: string;
+}
+
+export interface KeyBar {
+  /** Throws for a command that has a button. Returns the removal. */
+  add(button: KeyBarButton): () => void;
+}
+
 export interface Ui extends Dialogs {
+  readonly keyBar: KeyBar;
   readonly theme: Theme;
   /** Whether the views are hidden and the console shows. */
   readonly hidden: boolean;
@@ -322,6 +340,8 @@ declare module 'dnjs-app/app' {
   }
   interface Commands {
     'app.quit': void;
+    /** Goes to the menu bar. */
+    'menu.open': void;
     /** Brings the views back from the console. */
     'ui.show': void;
   }

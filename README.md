@@ -44,7 +44,10 @@ Then run `dnjs` in a terminal.
 | F7 | Create directory |
 | F8 | Delete |
 | Ctrl+O | Show or hide the console |
-| F10, Alt+X | Quit |
+| F10 | Menu (Alt+F drops File down) |
+| Alt+X | Quit |
+
+Typing `exit` on the command line quits too.
 
 If the terminal takes a function key for itself, press Esc and then the digit. All keys: [key bindings](docs/dev/keybindings.md).
 

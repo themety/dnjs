@@ -5,6 +5,7 @@ import type { App, Plugin } from 'dnjs-app/app';
 import type { Placement, Surface, Widget } from 'dnjs-app/plugins/ui/contract';
 import { createKernel } from '../kernel/kernel.ts';
 import { input } from '../plugins/input/index.ts';
+import { menu } from '../plugins/menu/index.ts';
 import { createTerminalPlugin } from '../plugins/pi-terminal/plugin.ts';
 import { ui } from '../plugins/ui/index.ts';
 import { theme } from '../plugins/ui/theme.ts';
@@ -13,6 +14,7 @@ import { createMemoryTerminal } from './memory-terminal.ts';
 declare module 'dnjs-app/app' {
   interface Commands {
     'ui.help': void;
+    'ui.other': void;
   }
 }
 
@@ -47,15 +49,10 @@ async function started(columns = 60, rows = 12) {
       app.commands.register('ui.help', () => {
         helped++;
       });
-      app.input.bind({
-        context: 'global',
-        key: 'f1',
-        command: 'ui.help',
-        label: 'Help',
-      });
+      button(app, 'f1', 'Help');
     },
   };
-  const plugins = [input, createTerminalPlugin('memory-terminal', () => terminal), ui, probe];
+  const plugins = [input, menu, createTerminalPlugin('memory-terminal', () => terminal), ui, probe];
   const host = createKernel(plugins, assert.fail);
   await host.start();
   await drawn();
@@ -66,6 +63,27 @@ async function started(columns = 60, rows = 12) {
     host,
     helped: () => helped,
   };
+}
+
+/**
+ * A key with a button in the bar. A button belongs to a command, so each label is a command of its own, which
+ * does what `ui.help` does.
+ */
+function button(app: App, name: string, label: string): void {
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- registered here, for this test only
+  const command = `ui.${label.toLowerCase()}` as 'ui.help';
+  // The first key of a command adds its button; the probe has registered `ui.help` already.
+  if (!app.input.keys(command).length) {
+    if (command !== 'ui.help') {
+      app.commands.register(command, () => app.commands.execute('ui.help'));
+    }
+    app.ui.keyBar.add({ command, label });
+  }
+  app.input.bind({
+    context: 'global',
+    key: name,
+    command,
+  });
 }
 
 /** A widget two rows high in its parent. */
@@ -97,7 +115,7 @@ describe('ui plugin', () => {
     const screen = terminal.screen();
     assert.equal(screen.length, 12);
     assert.equal(screen[0], '░'.repeat(80));
-    assert.equal(screen[11]?.trimEnd(), ' F1 Help  F10 Quit');
+    assert.equal(screen[11]?.trimEnd(), ' F1 Help');
     const style = (x: number) => terminal.frame?.cells[11 * 80 + x]?.style;
     assert.deepEqual([style(0), style(1), style(3)], [theme.bar, theme.barKey, theme.bar]);
     for (const [name, label] of [
@@ -106,20 +124,15 @@ describe('ui plugin', () => {
       ['f7', 'Folder'],
       ['f8', 'Delete'],
     ] as const) {
-      app.input.bind({
-        context: 'global',
-        key: name,
-        command: 'ui.help',
-        label,
-      });
+      button(app, name, label);
     }
     await drawn();
-    assert.equal(terminal.screen()[11]?.trimEnd(), ' F1 Help  F5 Copy  F6 Move  F7 Folder  F8 Delete  F10 Quit');
+    assert.equal(terminal.screen()[11]?.trimEnd(), ' F1 Help  F5 Copy  F6 Move  F7 Folder  F8 Delete');
     // Narrower: first the keys move together, then the longest labels are cut.
-    terminal.resize({ columns: 50, rows: 12 });
-    assert.equal(terminal.screen()[11]?.trimEnd(), ' F1 Help F5 Copy F6 Move F7 Folde F8 Dele F10 Quit');
+    terminal.resize({ columns: 44, rows: 12 });
+    assert.equal(terminal.screen()[11]?.trimEnd(), ' F1 Help F5 Copy F6 Move F7 Folder F8 Delete');
     terminal.resize({ columns: 40, rows: 12 });
-    assert.equal(terminal.screen()[11], ' F1 Hel F5 Cop F6 Mov F7 Fo F8 De F10 Qu');
+    assert.equal(terminal.screen()[11], ' F1 Help F5 Copy F6 Move F7 Fold F8 Dele');
     await host.shutdown();
   });
 
@@ -132,28 +145,23 @@ describe('ui plugin', () => {
       // The same as F1 does, under the same name.
       ['ctrl+h', 'Help'],
     ] as const) {
-      app.input.bind({
-        context: 'global',
-        key: name,
-        command: 'ui.help',
-        label,
-      });
+      button(app, name, label);
     }
     await drawn();
     const bar = () => terminal.screen()[11]?.trimEnd();
-    assert.equal(bar(), ' F1 Help  F10 Quit  Ctrl+R Reload  Ctrl+PgUp Up  Ins Mark');
+    assert.equal(bar(), ' F1 Help  Ctrl+R Reload  Ctrl+PgUp Up  Ins Mark');
     terminal.send(click(bar()?.indexOf('Reload') ?? 0, 11));
     assert.equal(helped(), 1);
     // The other key of a command shows up when the first one is taken.
     app.input.bind({
       context: 'panel',
-      key: 'f10',
-      command: 'ui.help',
-      label: 'Other',
+      key: 'f1',
+      command: 'ui.other',
     });
+    app.ui.keyBar.add({ command: 'ui.other', label: 'Other' });
     app.input.focus(['panel', 'global']);
     await drawn();
-    assert.match(bar() ?? '', /^ F1 Help {2}F10 Other {2}Alt\+X Quit /);
+    assert.match(bar() ?? '', /^ F1 Other {2}.*Ctrl\+H Help/);
     await host.shutdown();
   });
 
@@ -206,7 +214,7 @@ describe('ui plugin', () => {
     terminal.send(key('escape'));
     await drawn();
     assert.doesNotMatch(terminal.screen().join('\n'), /boom/);
-    assert.match(terminal.screen()[11] ?? '', /10 Quit/);
+    assert.match(terminal.screen()[11] ?? '', /F1 Help/);
     await host.shutdown();
   });
 
@@ -215,9 +223,9 @@ describe('ui plugin', () => {
     app.input.bind({
       context: 'panel',
       key: 'f6',
-      command: 'ui.help',
-      label: 'Move',
+      command: 'ui.other',
     });
+    app.ui.keyBar.add({ command: 'ui.other', label: 'Move' });
     const close = app.input.focus(['panel', 'global']);
     await drawn();
     assert.match(terminal.screen()[11] ?? '', /6 Move/);
@@ -274,8 +282,8 @@ describe('ui plugin', () => {
     await drawn();
     terminal.send(click(3, 2));
     terminal.send(click(3, 10));
-    // ` F1 Help  F10 Quit`: a key with its label reacts, the space around it does not.
-    for (const x of [0, 8, 9, 18, 50]) {
+    // ` F1 Help`: a key with its label reacts, the space around it does not.
+    for (const x of [0, 8, 9, 20, 50]) {
       terminal.send(click(x, 11));
     }
     assert.deepEqual([clicked, helped()], [['panel', 'commandLine'], 0]);
@@ -419,15 +427,12 @@ describe('ui plugin', () => {
     await host.shutdown();
   });
 
-  test('F10 and Alt+X quit, in a small terminal too', async () => {
-    for (const [name, alt, columns] of [
-      ['f10', false, 60],
-      ['x', true, 20],
-    ] as const) {
+  test('Alt+X quits, in a small terminal too', async () => {
+    for (const columns of [60, 20]) {
       const { terminal } = await started(columns, 12);
-      terminal.send({ ...key(name), alt });
+      terminal.send({ ...key('x'), alt: true });
       await drawn();
-      assert.equal(terminal.state, 'stopped', name);
+      assert.equal(terminal.state, 'stopped', String(columns));
     }
   });
 });

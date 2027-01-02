@@ -1,4 +1,4 @@
-import type { InputService } from 'dnjs-app/plugins/input/contract';
+import type { App } from 'dnjs-app/app';
 import type { Viewer } from '../viewer.ts';
 import { closeCommand } from './close.command.ts';
 import { downCommand } from './down.command.ts';
@@ -24,8 +24,8 @@ const commands = [
   rightCommand,
 ];
 
-export function registerCommands(input: InputService, viewer: Viewer): void {
-  for (const command of commands) {
-    input.command(command, viewer);
+export function registerCommands(registry: App['commands'], viewer: Viewer): void {
+  for (const { id, run } of commands) {
+    registry.register(id, () => run(viewer));
   }
 }

@@ -1,21 +1,28 @@
 import type { Plugin } from 'dnjs-app/app';
 import type {} from 'dnjs-app/plugins/input/contract';
+import type {} from 'dnjs-app/plugins/menu/contract';
 import type { Size } from 'dnjs-app/plugins/pi-terminal/contract';
 import { registerCommands } from './commands/index.ts';
+import { createKeyBarButtons } from './key-bar-buttons.ts';
+import { registerKeyBar } from './contributions/key-bar.ts';
+import { registerKeys } from './contributions/keys.ts';
+import { registerMenu } from './contributions/menu.ts';
 import { createDialogs } from './dialogs.ts';
 import { format } from './format.ts';
+import { createMenu } from './menu-control.ts';
 import { createScreen } from './screen.ts';
 import { widthOf } from './surface.ts';
 import { createWidgets } from './widgets.ts';
 import type { Dialogs, Ui, View, Widget } from './contract.ts';
 import { theme } from './theme.ts';
 import { createKeyBar } from './views/key-bar.view.ts';
+import { createTopRowView } from './views/menu-bar.view.ts';
 import { MIN_SIZE, TOO_SMALL } from './views/too-small.view.ts';
 
 export const ui: Plugin = {
   id: 'ui',
   activate(app) {
-    const { input, terminal } = app;
+    const { input, menu: registry, terminal } = app;
     const measure = (grapheme: string) => terminal.measure(grapheme);
     const screen = createScreen(theme, measure, (error) =>
       app.events.emit('app.error', new Error('a view failed to draw', { cause: error })),
@@ -149,6 +156,16 @@ export const ui: Plugin = {
       invalidate,
     );
     app.commands.register('ui.show', show);
+    const menu = createMenu({
+      registry,
+      input,
+      execute: (command) => void app.commands.execute(command),
+      show: (view) => add(view, screen.add),
+      changed: invalidate,
+      theme,
+    });
+
+    const buttons = createKeyBarButtons(invalidate);
 
     app.provide('ui', {
       get hidden() {
@@ -162,6 +179,7 @@ export const ui: Plugin = {
         }
       },
       handOver,
+      keyBar: buttons,
       ...dialogs,
       theme,
       widgets,
@@ -172,7 +190,7 @@ export const ui: Plugin = {
     });
     // Added before any other view, so it is the lowest one.
     add(
-      createKeyBar(input, (command) => void app.commands.execute(command), theme, measure),
+      createKeyBar(input, buttons, (command) => void app.commands.execute(command), theme, measure),
       screen.add,
     );
 
@@ -189,9 +207,28 @@ export const ui: Plugin = {
 
     app.events.on('input.changed', invalidate);
 
-    registerCommands(input, app);
+    add(createTopRowView(menu), screen.add);
+    input.on('panel', 'key', (event) => menu.open(event));
+    // What was open may be gone.
+    app.events.on('menu.changed', () => menu.close());
+    // The menu is modal: nothing else gets the keys while it is in use.
+    input.on('menu', 'key', (event) => {
+      menu.key(event);
+      return true;
+    });
+    input.on('menu', 'text', ({ text }) => {
+      menu.type(text);
+      return true;
+    });
 
-    input.setPointerResolver((position) => (leaveSmall ? TOO_SMALL : (screen.viewAt(position)?.context ?? 'global')));
+    registerKeys(input);
+    registerKeyBar(buttons);
+    registerMenu(registry);
+    registerCommands(app.commands, app, menu);
+
+    input.setPointerResolver((position, type) =>
+      leaveSmall ? TOO_SMALL : (screen.viewAt(position, type)?.context ?? 'global'),
+    );
   },
 };
 

@@ -1,6 +1,8 @@
 // The function-key bar: one row with the keys that have something to say, function keys and combinations.
-import type { Binding, InputService, VoidCommand } from 'dnjs-app/plugins/input/contract';
+import type { VoidCommand } from 'dnjs-app/app';
+import type { Binding, InputService } from 'dnjs-app/plugins/input/contract';
 import type { Surface, Theme, View } from '../contract.ts';
+import type { KeyBarButtons } from '../key-bar-buttons.ts';
 import { widthOf } from '../surface.ts';
 
 /** Columns left free before the first key. */
@@ -14,6 +16,11 @@ const NAMES: Partial<Record<string, string>> = {
   escape: 'Esc',
 };
 
+interface Labelled {
+  readonly binding: Binding;
+  readonly label: string;
+}
+
 /** The columns of a drawn key, `end` excluded. */
 interface KeySlot {
   readonly start: number;
@@ -23,6 +30,7 @@ interface KeySlot {
 
 export function createKeyBar(
   input: InputService,
+  buttons: KeyBarButtons,
   execute: (command: VoidCommand) => void,
   theme: Theme,
   measure: (grapheme: string) => number,
@@ -32,7 +40,7 @@ export function createKeyBar(
     area: 'bottom',
     context: 'global',
     draw(surface) {
-      slots = drawKeys(surface, input.bindings(), theme, measure);
+      slots = drawKeys(surface, shown(input.bindings(), buttons), theme, measure);
     },
     pointer(event) {
       if (event.type !== 'click' || event.button !== 'left') {
@@ -49,17 +57,26 @@ export function createKeyBar(
   };
 }
 
+/** `ctrl+pageUp` as `Ctrl+PgUp`. */
+export function keyName(key: string): string {
+  // The last `+` may be the key itself.
+  return key
+    .split(/\+(?=.)/)
+    .map((part) => NAMES[part] ?? part.charAt(0).toUpperCase() + part.slice(1))
+    .join('+');
+}
+
 function drawKeys(
   surface: Surface,
-  bindings: readonly Binding[],
+  bindings: readonly Labelled[],
   theme: Theme,
   measure: (grapheme: string) => number,
 ): KeySlot[] {
-  const keys = shown(bindings).map((binding) => ({
+  const keys = bindings.map(({ binding, label }) => ({
     name: keyName(binding.key),
-    label: binding.label,
+    label,
     binding,
-    width: widthOf(binding.label, measure),
+    width: widthOf(label, measure),
   }));
   const { gap, widths } = fit(keys, surface.width - INDENT);
   surface.fill(0, 0, surface.width, 1, theme.bar);
@@ -80,31 +97,22 @@ function drawKeys(
 }
 
 /**
- * The bindings with a label: function keys first, by number, then the others as they come. What has two keys
- * is shown once, with the first of them.
+ * The bindings of the commands with a button: function keys first, by number, then the others as they come.
+ * What has two keys is shown once, with the first of them.
  */
-function shown(bindings: readonly Binding[]): (Binding & { label: string })[] {
+function shown(bindings: readonly Binding[], buttons: KeyBarButtons): Labelled[] {
   return bindings
-    .filter((binding): binding is Binding & { label: string } => Boolean(binding.label))
-    .toSorted((a, b) => place(a) - place(b))
-    .filter(
-      (binding, at, all) =>
-        all.findIndex((other) => other.command === binding.command && other.label === binding.label) === at,
-    );
+    .flatMap((binding) => {
+      const label = buttons.label(binding.command);
+      return label === undefined ? [] : [{ binding, label }];
+    })
+    .toSorted((a, b) => place(a.binding) - place(b.binding))
+    .filter(({ binding }, at, all) => all.findIndex((other) => other.binding.command === binding.command) === at);
 }
 
 /** Where a key stands in the bar: a function key by its number, any other after all of them. */
 function place({ key }: Binding): number {
   return Number(/^f(\d+)$/.exec(key)?.[1] ?? Number.MAX_SAFE_INTEGER);
-}
-
-/** `ctrl+pageUp` as `Ctrl+PgUp`. */
-function keyName(key: string): string {
-  // The last `+` may be the key itself.
-  return key
-    .split(/\+(?=.)/)
-    .map((part) => NAMES[part] ?? part.charAt(0).toUpperCase() + part.slice(1))
-    .join('+');
 }
 
 /**
